@@ -444,18 +444,18 @@ Now we need to create a Makefile to simplify the build and flash process. Create
 SERIAL_PORT ?= /dev/tty.usbmodem14203
 
 build:
- swift build --configuration release --triple armv7em-none-none-eabi --toolset toolset.json
- ./elf2hex.py .build/release/STM32BlinkLED .build/release/STM32BlinkLED.hex
+	swift build --configuration release --triple armv7em-none-none-eabi --toolset toolset.json
+	./elf2hex.py .build/release/STM32BlinkLED .build/release/STM32BlinkLED.hex
 
 flash: build
- st-flash --connect-under-reset --format ihex write .build/release/STM32BlinkLED.hex
+	st-flash --connect-under-reset --format ihex write .build/release/STM32BlinkLED.hex
 
 monitor:
- minicom -D $(SERIAL_PORT) -b 115200
+	minicom -D $(SERIAL_PORT) -b 115200
 
 clean:
- swift package clean
- rm -f .build/release/STM32BlinkLED.hex
+	swift package clean
+	rm -f .build/release/STM32BlinkLED.hex
 ```
 
 Now you can build and flash your firmware with a single command:
